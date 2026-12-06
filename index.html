@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1120">
+
+  <title>TRUST AI - Msaidizi wa Kidijitali</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- UKURASA WA MWANZO WA TRUST AI -->
+  <section id="splash-screen">
+
+    <div class="splash-content">
+
+      <div class="splash-logo">
+        <h1>TRUST <span>AI</span></h1>
+      </div>
+
+      <p class="splash-tagline">
+        Msaidizi wako wa kidijitali
+      </p>
+
+      <div class="splash-loader"></div>
+
+      <p class="splash-loading">
+        TRUST AI inajiandaa...
+      </p>
+
+      <p class="splash-footer">
+        Imeanzishwa na Trust Music Baby
+      </p>
+
+    </div>
+
+  </section>
+  
+  
+<!-- UKURASA WA MWANZO, LOGIN NA USAJILI -->
+<section id="welcome-screen">
+
+  <!-- UKURASA WA KARIBU -->
+  <div id="landing-screen" class="landing-container">
+
+    <div class="landing-top">
+      <span class="landing-menu">☰</span>
+      <span class="landing-language">🇹🇿 TZ ⌄</span>
+    </div>
+
+    <div class="landing-logo">
+      <div class="landing-crown">👑</div>
+      <h1>TRUST<span>AI</span></h1>
+      <p>Msaidizi wako wa kidijitali</p>
+    </div>
+
+    <div class="landing-hero">
+      <div class="landing-robot">🤖</div>
+
+      <div class="landing-welcome">
+        Karibu kwenye
+        <strong>TRUST AI!</strong>
+      </div>
+    </div>
+
+    <div class="landing-features">
+      <p>🔵 Uliza chochote</p>
+      <p>🔵 Pata majibu sahihi</p>
+      <p>🔵 Picha na sauti</p>
+      <p>🔵 Msaidizi wa kweli</p>
+    </div>
+
+    <div class="landing-buttons">
+      <button type="button" id="landing-login">
+        ↪ Ingia <span>›</span>
+      </button>
+
+      <button type="button" id="landing-register">
+        ♟ Jisajili <span>›</span>
+      </button>
+    </div>
+
+    <div class="landing-footer">
+      💎
+      <p>TRUST AI © 2026</p>
+      <p>Imeanzishwa na <strong>Trust Music Baby</strong></p>
+    </div>
+
+  </div>
+
+  <!-- FOMU ZA AKAUNTI -->
+  <div class="auth-container" id="auth-container" hidden>
+
+    <div class="auth-logo">
+      <h1>TRUST <span>AI</span></h1>
+      <p>Msaidizi wako wa kidijitali</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button type="button" id="show-login" class="auth-tab active">
+        Ingia
+      </button>
+
+      <button type="button" id="show-register" class="auth-tab">
+        Jisajili
+      </button>
+    </div>
+
+    <form id="login-form">
+
+      <h2>Karibu tena!</h2>
+      <p>Ingia kwenye akaunti yako ya TRUST AI.</p>
+
+      <label for="login-email">Barua pepe</label>
+      <input type="email" id="login-email"
+        placeholder="Weka barua pepe"
+        autocomplete="email" required>
+
+      <label for="login-password">Nywila</label>
+      <input type="password" id="login-password"
+        placeholder="Weka nywila yako"
+        autocomplete="current-password" required>
+
+      <button type="submit" id="login-submit">
+        Ingia kwenye Akaunti
+      </button>
+
+      <p id="login-message" class="auth-message"></p>
+
+    </form>
+
+    <form id="register-form" hidden>
+
+      <h2>Fungua Akaunti</h2>
+      <p>Jiunge na TRUST AI leo.</p>
+
+      <label for="register-username">Jina lako</label>
+      <input type="text" id="register-username"
+        placeholder="Mfano: Trust"
+        minlength="3" maxlength="30"
+        autocomplete="username" required>
+
+      <label for="register-email">Barua pepe</label>
+      <input type="email" id="register-email"
+        placeholder="Weka barua pepe"
+        autocomplete="email" required>
+
+      <label for="register-password">Tengeneza nywila</label>
+      <input type="password" id="register-password"
+        placeholder="Angalau herufi 8"
+        minlength="8" maxlength="128"
+        autocomplete="new-password" required>
+
+      <button type="submit" id="register-submit">
+        Fungua Akaunti
+      </button>
+
+      <p id="register-message" class="auth-message"></p>
+
+    </form>
+
+    <p class="auth-footer">
+      TRUST AI © 2026
+      <br>
+      Imeanzishwa na Trust Music Baby
+    </p>
+
+  </div>
+
+</section>
+
+
+
+  <!-- MENYU KUU -->
+  <div id="sidebar-backdrop"></div>
+
+  <aside id="sidebar-drawer" aria-label="Menyu kuu ya TRUST AI">
+
+    <div class="sidebar-header">
+      <h3>TRUST AI</h3>
+
+      <button
+        type="button"
+        class="btn-funga-menu"
+        onclick="fungaMenyu()"
+      >✕</button>
+    </div>
+
+    <button
+      type="button"
+      class="btn-chat-mpya"
+      onclick="anzishaChatMpya()"
+    >
+      ＋ Chat Mpya
+    </button>
+
+    <h4>Historia za Mazungumzo</h4>
+
+    <ul id="orodha-historia"></ul>
+
+    <div class="sidebar-settings">
+
+      <button type="button" id="settings-button">
+        ⚙️ Mipangilio (Settings)
+      </button>
+
+      <button type="button" disabled>
+        👤 Akaunti na Wasifu
+      </button>
+
+      <button type="button" disabled>
+        🛡️ Usalama na Faragha
+      </button>
+
+      <button type="button" disabled>
+        ℹ️ Kuhusu TRUST AI
+      </button>
+
+      <button type="button" id="logout-button">
+        🚪 Toka kwenye Akaunti
+      </button>
+
+    </div>
+
+  </aside>
+
+
+  <!-- UKURASA MKUU WA CHAT -->
+  <div id="main-screen" style="display:none;">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+
+      <button
+        type="button"
+        class="btn-menu"
+        onclick="fungaAuFunguaMenyu()"
+        aria-label="Fungua menyu"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="title-wrap">
+        <h1>TRUST AI - Chat</h1>
+
+        <p id="admin-badge">
+          TRUST AI • Tayari kukusaidia
+        </p>
+      </div>
+
+      <button type="button" class="btn-futa">
+        Futa
+      </button>
+
+    </div>
+
+
+    <!-- MAZUNGUMZO -->
+    <div id="chat-box">
+
+      <div class="ujumbe-ai">
+        <strong>TRUST AI:</strong>
+        Karibu! Mimi ni TRUST AI, msaidizi wako wa kidijitali.
+        Nikusaidie nini leo?
+      </div>
+
+    </div>
+
+
+    <!-- VITufe VYA HARAKA -->
+    <div class="quick-actions">
+
+      <button type="button" onclick="ulizaHaraka('Habari')">
+        👋 Habari
+      </button>
+
+      <button type="button" onclick="ulizaHaraka('Wazo la biashara')">
+        💡 Wazo la biashara
+      </button>
+
+      <button type="button" onclick="ulizaHaraka('Andika ujumbe')">
+        ✍️ Andika ujumbe
+      </button>
+
+      <button type="button" onclick="ulizaHaraka('Utani')">
+        😊 Utani
+      </button>
+
+      <button type="button" onclick="ulizaHaraka('SMS ya mapenzi')">
+        ❤️ SMS ya mapenzi
+      </button>
+
+    </div>
+
+
+    <!-- SEHEMU YA KUTUMA UJUMBE -->
+    <div class="input-area">
+
+      <button
+        type="button"
+        id="btn-plus"
+        onclick="funguaMenuPlus()"
+        title="Zana zaidi"
+      >＋</button>
+
+      <input
+        type="text"
+        id="swali"
+        placeholder="Andika swali au amri hapa..."
+      >
+
+      <button
+        type="button"
+        id="btn-mic"
+        onclick="anzaKusikiliza()"
+        title="Ongea na TRUST AI"
+      >🎙️</button>
+
+      <button
+        type="button"
+        class="btn-tuma"
+        aria-label="Tuma ujumbe"
+      >↑</button>
+
+    </div>
+
+
+    <!-- MENYU YA ZANA -->
+    <div id="menu-plus" class="menu-plus" hidden>
+
+      <button type="button" class="btn-picha">
+        🖼️ Picha
+      </button>
+
+      <button type="button" disabled>
+        📁 File — Hivi karibuni
+      </button>
+
+      <button type="button" disabled>
+        📷 Camera — Hivi karibuni
+      </button>
+
+      <button type="button" disabled>
+        🔌 Plugins — Hivi karibuni
+      </button>
+
+      <button type="button" disabled>
+        🧠 Think harder — Hivi karibuni
+      </button>
+
+    </div>
+
+
+    <!-- SEHEMU YA KUCHAGUA PICHA -->
+    <input
+      type="file"
+      id="picha-input"
+      accept="image/*"
+      style="display:none;"
+    >
+
+  </div>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="script.js"></script>
+
+</body>
+</html>
