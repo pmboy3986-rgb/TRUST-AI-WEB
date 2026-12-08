@@ -1,0 +1,9 @@
+{
+  "name": "TRUST AI",
+  "short_name": "TRUST AI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101827",
+  "theme_color": "#1689e8",
+  "orientation": "portrait"
+}
