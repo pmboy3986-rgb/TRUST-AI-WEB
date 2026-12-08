@@ -13,7 +13,14 @@ let chatHistory = [];
 let pichaIliyopo = null;
 let inatuma = false;
 
+let recognition = null;
+let micInarekodi = false;
+
 const el = (id) => document.getElementById(id);
+
+// =============================
+// HIFADHI TAARIFA
+// =============================
 
 function hifadhiToken(value) {
   token = value || "";
@@ -30,6 +37,10 @@ function hifadhiUser(user) {
 function ujumbeWaHitilafu(error) {
   return error?.message || "Hitilafu imetokea. Jaribu tena.";
 }
+
+// =============================
+// API
+// =============================
 
 async function api(path, method = "GET", data = null) {
   const headers = {};
@@ -50,14 +61,17 @@ async function api(path, method = "GET", data = null) {
       hifadhiToken("");
       hifadhiUser(null);
     }
-    throw new Error(result.error || result.message || "Ombi halikufanikiwa.");
+
+    throw new Error(
+      result.error || result.message || "Ombi halikufanikiwa."
+    );
   }
 
   return result;
 }
 
 // =============================
-// KUONYESHA UKURASA
+// UKURASA
 // =============================
 
 function onyeshaLogin() {
@@ -96,7 +110,6 @@ async function sajiliAkaunti(event) {
   const username = el("register-username")?.value.trim();
   const email = el("register-email")?.value.trim();
   const password = el("register-password")?.value;
-
   const message = el("register-message");
 
   if (!username || !email || !password) {
@@ -105,7 +118,8 @@ async function sajiliAkaunti(event) {
   }
 
   if (password.length < 8) {
-    if (message) message.textContent = "Password iwe na herufi zisizopungua 8.";
+    if (message) message.textContent =
+      "Password iwe na herufi zisizopungua 8.";
     return;
   }
 
@@ -173,7 +187,7 @@ async function ingiaAkaunti(event) {
 }
 
 // =============================
-// KUANZA BAADA YA LOGIN
+// BAADA YA LOGIN
 // =============================
 
 async function funguaBaadaYaKuingia() {
@@ -187,6 +201,7 @@ async function funguaBaadaYaKuingia() {
     } else {
       await pakiaUjumbe(currentChatId);
     }
+
   } catch (error) {
     console.error(error);
     onyeshaHitilafuChat(ujumbeWaHitilafu(error));
@@ -206,7 +221,9 @@ async function anzaProgramu() {
   try {
     const result = await api("/auth/me");
 
-    if (!result.user) throw new Error("Akaunti haijathibitishwa.");
+    if (!result.user) {
+      throw new Error("Akaunti haijathibitishwa.");
+    }
 
     hifadhiUser(result.user);
     await funguaBaadaYaKuingia();
@@ -228,11 +245,7 @@ async function pakiaHistoriaYaChats() {
 
   choraOrodhaYaHistoria(chats);
 
-  if (chats.length > 0) {
-    currentChatId = chats[0].id;
-  } else {
-    currentChatId = null;
-  }
+  currentChatId = chats.length > 0 ? chats[0].id : null;
 }
 
 function choraOrodhaYaHistoria(chats = []) {
@@ -258,7 +271,7 @@ function choraOrodhaYaHistoria(chats = []) {
 }
 
 // =============================
-// KUTENGENEZA CHAT MPYA
+// CHAT MPYA
 // =============================
 
 async function anzishaChatMpya() {
@@ -275,18 +288,19 @@ async function anzishaChatMpya() {
     chatHistory = [];
 
     safishaChatScreen();
+
     await pakiaHistoriaYaChats();
 
     currentChatId = result.chat.id;
     safishaChatScreen();
-ondoaFikra();
+
   } catch (error) {
     onyeshaHitilafuChat(ujumbeWaHitilafu(error));
   }
 }
 
 // =============================
-// KUPAKIA UJUMBE WA CHAT
+// KUPAKIA UJUMBE
 // =============================
 
 async function pakiaUjumbe(chatId) {
@@ -294,7 +308,6 @@ async function pakiaUjumbe(chatId) {
   const messages = result.messages || [];
 
   chatHistory = [];
-
   safishaChatScreen();
 
   messages.forEach((message) => {
@@ -310,7 +323,7 @@ async function pakiaUjumbe(chatId) {
 }
 
 // =============================
-// KUHIFADHI UJUMBE KWENYE D1
+// KUHIFADHI UJUMBE
 // =============================
 
 async function hifadhiUjumbe(role, content) {
@@ -328,14 +341,13 @@ async function hifadhiUjumbe(role, content) {
   });
 }
 
-
 // =============================
 // KUSOMA MAJIBU KWA SAUTI
 // =============================
 
 function somaKwaSauti(maandishi) {
   if (!("speechSynthesis" in window)) {
-    alert("Simu au browser hii haiungi mkono kusoma kwa sauti.");
+    alert("Browser hii haiungi mkono kusoma kwa sauti.");
     return;
   }
 
@@ -368,6 +380,7 @@ function onyeshaUjumbe(role, content, pichaDataUrl = null) {
   if (!box) return;
 
   const message = document.createElement("div");
+
   message.className =
     role === "user" ? "ujumbe-user" : "ujumbe-ai";
 
@@ -379,6 +392,7 @@ function onyeshaUjumbe(role, content, pichaDataUrl = null) {
 
   if (pichaDataUrl) {
     const img = document.createElement("img");
+
     img.src = pichaDataUrl;
     img.alt = "Picha iliyotumwa";
     img.style.maxWidth = "220px";
@@ -391,7 +405,6 @@ function onyeshaUjumbe(role, content, pichaDataUrl = null) {
     message.appendChild(img);
   }
 
-  // Kitufe cha kusikiliza majibu ya TRUST AI
   if (role !== "user" && content) {
     const controls = document.createElement("div");
     controls.style.marginTop = "10px";
@@ -405,6 +418,7 @@ function onyeshaUjumbe(role, content, pichaDataUrl = null) {
     stopButton.type = "button";
     stopButton.textContent = "⏹ Simamisha";
     stopButton.style.marginLeft = "8px";
+
     stopButton.onclick = () => {
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
@@ -430,7 +444,7 @@ function onyeshaHitilafuChat(message) {
 }
 
 // =============================
-// KAMUSI BINAFSI YA MTUMIAJI
+// KAMUSI BINAFSI
 // =============================
 
 function kamusiKey() {
@@ -455,6 +469,7 @@ async function jaribuKamusi(swali) {
 
   if (lower.startsWith("jifunze:")) {
     const sehemu = text.substring(8).split("=");
+
     if (sehemu.length < 2) {
       return "Tumia mfano: jifunze: swali = jibu";
     }
@@ -489,7 +504,7 @@ async function jaribuKamusi(swali) {
 }
 
 // =============================
-// GEMINI
+// KUOMBA JIBU KWA AI
 // =============================
 
 async function ombaJibuKwaGemini(contentsZaKutuma) {
@@ -501,32 +516,18 @@ async function ombaJibuKwaGemini(contentsZaKutuma) {
     },
     body: JSON.stringify({
       systemInstruction: {
-        
-parts: [{
-  text:
-    "Wewe ni TRUST AI, msaidizi wa kidijitali na mradi ulioanzishwa na kumilikiwa na Trust Music Baby. " +
-
-    "UTAMBULISHO WAKO RASMI: " +
-    "Jina lako ni TRUST AI. Mwanzilishi na mmiliki wa mradi ni Trust Music Baby. " +
-    "Usidai kuwa mradi hauna mmiliki au unaongozwa na timu ya wataalamu ikiwa huna ushahidi wa hilo. " +
-
-    "TEKNOLOJIA YAKO: " +
-    "Unatumia teknolojia ya Gemini AI kupitia Cloudflare Worker. " +
-    "Usijidai kuwa umetengenezwa na OpenAI au kampuni nyingine. " +
-
-    "HISTORIA YAKO: " +
-    "TRUST AI ni mradi mpya unaoendelea kutengenezwa na kuboreshwa. " +
-    "Usibuni tarehe ya kuzinduliwa, majina ya watengenezaji wengine, " +
-    "taasisi, mafanikio au historia ambayo hujapewa. " +
-
-    "NAMNA YA KUJIBU: " +
-    "Jibu kwa Kiswahili kizuri pale inapofaa. " +
-    "Kuwa msaidizi mwenye heshima, mkweli, mwenye kueleweka na manufaa. " +
-    "Usibuni taarifa. Kama hujui jambo, sema wazi kuwa hulijui. " +
-    "Usijibu kwa kujirudia bila sababu. " +
-    "Toa majibu ya moja kwa moja na yanayoeleweka."
-}]
-
+        parts: [{
+          text:
+            "Wewe ni TRUST AI, msaidizi wa kidijitali na mradi ulioanzishwa na kumilikiwa na Trust Music Baby. " +
+            "Jina lako ni TRUST AI. Mwanzilishi na mmiliki wa mradi ni Trust Music Baby. " +
+            "Usidai kuwa mradi hauna mmiliki au unaongozwa na timu ya wataalamu ikiwa huna ushahidi. " +
+            "Unatumia teknolojia ya AI kupitia Cloudflare Worker. " +
+            "Usibuni tarehe ya kuzinduliwa, majina ya watengenezaji wengine au historia ambayo hujapewa. " +
+            "Jibu kwa Kiswahili kizuri pale inapofaa. " +
+            "Kuwa msaidizi mwenye heshima, mkweli na mwenye manufaa. " +
+            "Usibuni taarifa. Kama hujui jambo, sema wazi kuwa hulijui. " +
+            "Toa majibu ya moja kwa moja na yanayoeleweka."
+        }]
       },
       contents: contentsZaKutuma
     })
@@ -536,7 +537,7 @@ parts: [{
 
   if (!response.ok) {
     throw new Error(
-      result.error || "Gemini imeshindwa kutoa jibu."
+      result.error || "AI imeshindwa kutoa jibu."
     );
   }
 
@@ -577,20 +578,26 @@ async function tumaUjumbe() {
       await anzishaChatMpya();
     }
 
+    if (!currentChatId) {
+      throw new Error("Chat haipatikani. Jaribu kufungua chat mpya.");
+    }
+
     const maandishi = swali || "Nisaidie kuelewa picha hii.";
 
     onyeshaUjumbe(
-  "user",
-  maandishi,
-  pichaIliyopo
-    ? `data:${pichaIliyopo.mimeType};base64,${pichaIliyopo.data}`
-    : null
-);
+      "user",
+      maandishi,
+      pichaIliyopo
+        ? `data:${pichaIliyopo.mimeType};base64,${pichaIliyopo.data}`
+        : null
+    );
 
     const jibuLaKamusi = await jaribuKamusi(maandishi);
 
-    if (jibuLaKamusi) {ondoaFikra();
+    if (jibuLaKamusi) {
       onyeshaUjumbe("model", jibuLaKamusi);
+
+      await hifadhiUjumbe("user", maandishi);
       await hifadhiUjumbe("model", jibuLaKamusi);
 
       chatHistory.push(
@@ -603,7 +610,6 @@ async function tumaUjumbe() {
     }
 
     const contents = [...chatHistory];
-
     const parts = [{ text: maandishi }];
 
     if (pichaIliyopo) {
@@ -622,13 +628,15 @@ async function tumaUjumbe() {
 
     const jibu = await ombaJibuKwaGemini(
       contents.slice(-MAX_MESSAGES)
-    );ondoaFikra();
+    );
 
     onyeshaUjumbe("model", jibu);
+
+    await hifadhiUjumbe("user", maandishi);
     await hifadhiUjumbe("model", jibu);
 
     chatHistory.push(
-      { role: "user", parts: [{ text: maandishi }] },
+      { role: "user", parts },
       { role: "model", parts: [{ text: jibu }] }
     );
 
@@ -640,6 +648,7 @@ async function tumaUjumbe() {
 
   } catch (error) {
     onyeshaHitilafuChat(ujumbeWaHitilafu(error));
+
   } finally {
     inatuma = false;
     if (button) button.disabled = false;
@@ -666,9 +675,9 @@ function fileToBase64(file) {
       resolve(base64);
     };
 
-    reader.onerror = () => reject(
-      new Error("Hitilafu wakati wa kusoma picha.")
-    );
+    reader.onerror = () => {
+      reject(new Error("Hitilafu wakati wa kusoma picha."));
+    };
 
     reader.readAsDataURL(file);
   });
@@ -694,13 +703,88 @@ async function chaguaPicha(event) {
       mimeType: file.type
     };
 
-    onyeshaUjumbe("model", "Picha imechaguliwa. Andika swali lako kisha bonyeza Tuma.");
+    onyeshaUjumbe(
+      "model",
+      "Picha imechaguliwa. Andika swali lako kisha bonyeza Tuma."
+    );
 
   } catch (error) {
     onyeshaHitilafuChat(ujumbeWaHitilafu(error));
   }
 
   event.target.value = "";
+}
+
+// =============================
+// MIC RECORDER
+// =============================
+
+function anzishaMic() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  const status = el("mic-status");
+  const input = el("swali");
+  const button = el("mic-button");
+
+  if (!SpeechRecognition) {
+    if (status) {
+      status.textContent =
+        "Browser hii haiungi mkono utambuzi wa sauti. Jaribu Chrome.";
+    }
+    return;
+  }
+
+  if (micInarekodi) {
+    recognition?.stop();
+    return;
+  }
+
+  recognition = new SpeechRecognition();
+  recognition.lang = "sw-TZ";
+  recognition.continuous = true;
+  recognition.interimResults = true;
+
+  recognition.onstart = () => {
+    micInarekodi = true;
+
+    if (button) button.textContent = "⏹ Simamisha";
+    if (status) status.textContent = "Nasikiliza... Ongea sasa.";
+  };
+
+  recognition.onresult = (event) => {
+    let maandishi = "";
+
+    for (let i = 0; i < event.results.length; i++) {
+      maandishi += event.results[i][0].transcript + " ";
+    }
+
+    if (input) input.value = maandishi.trim();
+  };
+
+  recognition.onerror = (event) => {
+    if (status) {
+      status.textContent = "Tatizo la mic: " + event.error;
+    }
+  };
+
+  recognition.onend = () => {
+    micInarekodi = false;
+
+    if (button) button.textContent = "🎙️ Ongea";
+
+    if (status && !status.textContent.startsWith("Tatizo")) {
+      status.textContent = "Kurekodi kumemalizika.";
+    }
+  };
+
+  try {
+    recognition.start();
+  } catch (error) {
+    if (status) {
+      status.textContent = "Imeshindikana kuwasha mic.";
+    }
+  }
 }
 
 // =============================
@@ -754,27 +838,17 @@ async function tokaAkaunti() {
 }
 
 // =============================
-// MENU NA VITU VYA HTML
+// MENU
 // =============================
 
 function fungaMenyu() {
-  if (el("sidebar-drawer")) {
-    el("sidebar-drawer").classList.remove("active");
-  }
-
-  if (el("sidebar-backdrop")) {
-    el("sidebar-backdrop").classList.remove("active");
-  }
+  el("sidebar-drawer")?.classList.remove("active");
+  el("sidebar-backdrop")?.classList.remove("active");
 }
 
 function fungaAuFunguaMenyu() {
-  if (el("sidebar-drawer")) {
-    el("sidebar-drawer").classList.toggle("active");
-  }
-
-  if (el("sidebar-backdrop")) {
-    el("sidebar-backdrop").classList.toggle("active");
-  }
+  el("sidebar-drawer")?.classList.toggle("active");
+  el("sidebar-backdrop")?.classList.toggle("active");
 }
 
 function ulizaHaraka(text) {
@@ -830,80 +904,10 @@ document.addEventListener("DOMContentLoaded", () => {
   el("picha-input")?.addEventListener("change", chaguaPicha);
   el("swali")?.addEventListener("keydown", angaliaEnter);
 
+  el("mic-button")?.addEventListener("click", anzishaMic);
+
   el("sidebar-backdrop")
     ?.addEventListener("click", fungaMenyu);
 
   anzaProgramu();
 });
-// =============================
-// TRUST AI - MIC RECORDER
-// =============================
-
-let recognition = null;
-let micInarekodi = false;
-
-function anzishaMic() {
-  const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  const status = document.getElementById("mic-status");
-  const input = document.getElementById("swali");
-  const button = document.getElementById("mic-button");
-
-  if (!SpeechRecognition) {
-    if (status) {
-      status.textContent =
-        "Browser hii haiungi mkono kurekodi sauti. Jaribu Chrome.";
-    }
-    return;
-  }
-
-  if (micInarekodi) {
-    recognition?.stop();
-    return;
-  }
-
-  recognition = new SpeechRecognition();
-  recognition.lang = "sw-TZ";
-  recognition.continuous = true;
-  recognition.interimResults = true;
-
-  recognition.onstart = () => {
-    micInarekodi = true;
-    if (button) button.textContent = "⏹ Simamisha";
-    if (status) status.textContent = "Nasikiliza... Ongea sasa.";
-  };
-
-  recognition.onresult = (event) => {
-    let maandishi = "";
-
-    for (let i = 0; i < event.results.length; i++) {
-      maandishi += event.results[i][0].transcript + " ";
-    }
-
-    if (input) input.value = maandishi.trim();
-  };
-
-  recognition.onerror = (event) => {
-    if (status) {
-      status.textContent = "Tatizo la mic: " + event.error;
-    }
-  };
-
-  recognition.onend = () => {
-    micInarekodi = false;
-    if (button) button.textContent = "🎙️ Ongea";
-    if (status && !status.textContent.startsWith("Tatizo")) {
-      status.textContent = "Kurekodi kumemalizika.";
-    }
-  };
-
-  try {
-    recognition.start();
-  } catch (error) {
-    if (status) status.textContent = "Imeshindikana kuwasha mic.";
-  }
-}
-
-document.getElementById("mic-button")
-  ?.addEventListener("click", anzishaMic);
