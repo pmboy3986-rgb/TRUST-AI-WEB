@@ -1,0 +1,21 @@
+
+name = "trust-ai-backend-870c"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "trust-ai-database"
+database_id = "dd725111-e194-484d-95ac-698ec12918e2"
+
+[ai]
+binding = "AI"
+
+[[durable_objects.bindings]]
+name = "TRUSTVoiceAgent"
+class_name = "TRUSTVoiceAgent"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TRUSTVoiceAgent"]
