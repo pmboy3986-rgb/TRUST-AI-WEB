@@ -1,181 +1,20 @@
-
 * {
   box-sizing: border-box;
-}
-
-:root {
-  --bg: #0b1120;
-  --panel: #111827;
-  --panel2: #263449;
-  --blue: #2563eb;
-  --light-blue: #60a5fa;
-  --text: #f8fafc;
-  --muted: #94a3b8;
-  --border: rgba(255,255,255,.09);
 }
 
 body {
   margin: 0;
   padding: 0;
-  font-family: system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-}
-
-/* LOGIN NA USAJILI */
-
-
-#welcome-screen {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 22px;
-  background:
-    radial-gradient(circle at top, #172c50 0%, transparent 48%),
-    var(--bg);
-}
-
-#landing-screen {
-  width: 100%;
-  min-height: 100vh;
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 24px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
+  font-family: system-ui,-apple-system,BlinkMacSystemFont,"SegoeUI",Roboto,sans-serif;
+  background: #0b1120;
   color: #f8fafc;
+  min-height: 100vh;
 }
-
-.auth-container {
-  width: 100%;
-  max-width: 420px;
-  background: rgba(17,24,39,.96);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 28px 23px;
-  box-shadow: 0 20px 60px rgba(0,0,0,.35);
-}
-
-.auth-logo {
-  text-align: center;
-  margin-bottom: 28px;
-}
-
-.auth-logo h1 {
-  font-size: 34px;
-  letter-spacing: 3px;
-  margin: 0;
-  font-weight: 800;
-}
-
-.auth-logo h1 span {
-  color: var(--light-blue);
-}
-
-.auth-logo p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.auth-tabs {
-  display: flex;
-  gap: 8px;
-  background: #0b1120;
-  padding: 5px;
-  border-radius: 12px;
-  margin-bottom: 25px;
-}
-
-.auth-tab {
-  flex: 1;
-  padding: 11px;
-  border: none;
-  border-radius: 9px;
-  background: transparent;
-  color: var(--muted);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.auth-tab.active {
-  background: var(--blue);
-  color: white;
-}
-
-.auth-container form h2 {
-  font-size: 23px;
-  margin-bottom: 5px;
-}
-
-.auth-container form p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 22px;
-}
-
-.auth-container label {
-  display: block;
-  font-size: 13px;
-  margin: 14px 0 7px;
-  color: #cbd5e1;
-}
-
-.auth-container input {
-  width: 100%;
-  padding: 14px;
-  border-radius: 11px;
-  border: 1px solid var(--border);
-  background: #0b1120;
-  color: white;
-  outline: none;
-  font-size: 14px;
-}
-
-.auth-container input:focus {
-  border-color: var(--light-blue);
-  box-shadow: 0 0 0 3px rgba(96,165,250,.12);
-}
-
-.auth-container form button[type="submit"] {
-  width: 100%;
-  padding: 14px;
-  margin-top: 23px;
-  background: var(--blue);
-  border: none;
-  border-radius: 11px;
-  color: white;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.auth-container form button[type="submit"]:hover {
-  background: #1d4ed8;
-}
-
-.auth-message {
-  color: #fca5a5 !important;
-  font-size: 13px;
-}
-
-.auth-footer {
-  text-align: center;
-  margin-top: 28px;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.8;
-}
-
-/* UKURASA MKUU */
 
 #main-screen {
-  max-width: 850px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 14px;
+  padding: 16px;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -187,10 +26,10 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background: var(--panel);
+  background: #111827;
   padding: 12px 14px;
-  border-radius: 16px;
-  border: 1px solid var(--border);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .title-wrap {
@@ -201,20 +40,20 @@ body {
 .title-wrap h1 {
   margin: 0;
   font-size: 18px;
-  color: var(--light-blue);
+  color: #60a5fa;
 }
 
 .title-wrap p {
-  margin: 4px 0 0;
+  margin: 3px 0 0;
   font-size: 12px;
-  color: var(--muted);
+  color: #94a3b8;
 }
 
 .btn-menu {
   width: 40px;
   height: 40px;
-  background: var(--panel2);
-  border: 1px solid var(--border);
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 10px;
   display: flex;
   flex-direction: column;
@@ -226,67 +65,64 @@ body {
 }
 
 .btn-menu span {
+  display: block;
   width: 19px;
-  height: 2px;
-  background: white;
+  height: 2.2px;
+  background: #f8fafc;
   border-radius: 2px;
 }
 
 .btn-futa {
   padding: 9px 14px;
-  background: var(--blue);
-  color: white;
+  background: #2563eb;
+  color: #ffffff;
   border: none;
   border-radius: 10px;
   font-weight: 600;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
-/* MAZUNGUMZO */
+.btn-futa:hover {
+  background: #1d4ed8;
+}
 
 #chat-box {
   flex: 1;
   min-height: 320px;
-  max-height: 65vh;
+  max-height: 58vh;
   overflow-y: auto;
-  background: var(--bg);
-  padding: 18px 12px;
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 16px;
-  scroll-behavior: smooth;
+  gap: 10px;
 }
 
 .ujumbe-user,
 .ujumbe-ai {
-  display: block;
-  width: fit-content;
-  max-width: 85%;
-  padding: 13px 16px;
-  border-radius: 17px;
-  line-height: 1.6;
+  padding: 11px 13px;
+  border-radius: 12px;
+  line-height: 1.45;
   font-size: 14px;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
+  max-width: 90%;
+  word-wrap: break-word;
 }
 
 .ujumbe-user {
   align-self: flex-end;
-  background: var(--blue);
-  color: white;
-  border-radius: 17px 17px 4px 17px;
+  background: #1d4ed8;
+  color: #ffffff;
 }
 
 .ujumbe-ai {
   align-self: flex-start;
-  background: var(--panel2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 17px 17px 17px 4px;
+  background: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
-
-/* VITufe VYA HARAKA */
 
 .quick-actions {
   display: flex;
@@ -297,94 +133,72 @@ body {
 
 .quick-actions button {
   padding: 9px 13px;
-  background: var(--panel2);
-  color: white;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  font-size: 12px;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
 }
 
-/* SEHEMU YA KUANDIKA UJUMBE */
+.quick-actions button:hover {
+  background: #1d4ed8;
+}
 
 .input-area {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   align-items: center;
-  gap: 10px;
+  background: #111827;
   padding: 12px;
-  min-height: 78px;
-  width: 100%;
-  border-radius: 22px;
-  background: var(--panel);
-  border: 1px solid var(--border);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.input-area #swali {
+#swali {
   flex: 1;
-  min-width: 0;
-  width: 100%;
-  padding: 10px 2px;
-  border: none;
+  min-width: 180px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 14px;
   outline: none;
-  background: transparent;
-  color: white;
-  font-size: 16px;
 }
 
-.input-area #swali:focus {
+.btn-tuma,
+.btn-picha {
+  padding: 11px 15px;
+  background: #2563eb;
+  color: #ffffff;
   border: none;
-}
-
-.input-area #btn-plus,
-.input-area #btn-mic {
-  flex-shrink: 0;
-  width: 42px;
-  height: 42px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: var(--panel2);
-  color: white;
-  font-size: 23px;
+  border-radius: 10px;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.input-area .btn-tuma {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  min-width: 48px;
-  height: 48px;
-  min-height: 48px;
-  margin: 0;
-  padding: 0;
-  border: none;
-  border-radius: 15px;
-  background: #0875F9;
-  color: white;
-  font-size: 30px;
-  font-weight: bold;
-  cursor: pointer;
+.btn-tuma:hover,
+.btn-picha:hover {
+  background: #1d4ed8;
 }
 
 .btn-tuma:disabled {
-  opacity: .6;
+  opacity: 0.6;
   cursor: not-allowed;
 }
-
-/* SIDEBAR */
 
 #sidebar-backdrop {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,.65);
+  background: rgba(0, 0, 0, 0.6);
   z-index: 998;
 }
 
-#sidebar-backdrop.active {
+#sidebar-backdrop.wazi {
   display: block;
 }
 
@@ -396,9 +210,10 @@ body {
   max-width: 84vw;
   height: 100vh;
   background: #0f172a;
-  border-right: 1px solid var(--border);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
   padding: 16px;
-  transition: left .25s ease;
+  transition: left 0.25s ease;
   z-index: 999;
   overflow-y: auto;
   display: flex;
@@ -418,13 +233,14 @@ body {
 
 .sidebar-header h3 {
   margin: 0;
-  color: var(--light-blue);
+  font-size: 16px;
+  color: #93c5fd;
 }
 
 .btn-funga-menu {
-  background: var(--panel2);
-  color: white;
-  border: 1px solid var(--border);
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 8px;
   width: 32px;
   height: 32px;
@@ -433,13 +249,17 @@ body {
 
 .btn-chat-mpya {
   width: 100%;
-  padding: 12px;
-  background: var(--blue);
-  color: white;
+  padding: 10px;
+  background: #2563eb;
+  color: #ffffff;
   border: none;
   border-radius: 10px;
   font-weight: 600;
   cursor: pointer;
+}
+
+.btn-chat-mpya:hover {
+  background: #1d4ed8;
 }
 
 #orodha-historia {
@@ -452,9 +272,9 @@ body {
 }
 
 .kipengele-historia {
-  padding: 11px 12px;
-  background: rgba(255,255,255,.05);
-  border: 1px solid var(--border);
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 10px;
   cursor: pointer;
   font-size: 13px;
@@ -462,363 +282,87 @@ body {
 }
 
 .kipengele-historia.hai {
-  background: rgba(37,99,235,.32);
-  border-color: var(--light-blue);
+  background: rgba(37, 99, 235, 0.32);
+  border-color: rgba(96, 165, 250, 0.5);
 }
 
-/* AKAUNTI */
+/* Marekebisho ya ujumbe wa TRUST AI */
 
-.account-actions {
-  text-align: center;
-  padding: 8px;
-}
-
-#logout-button {
-  padding: 10px 16px;
-  background: var(--panel2);
-  color: white;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-/* MENYU YA PLUS */
-
-.menu-plus {
+#chat-box {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin: 8px 0 12px;
-  padding: 12px;
-  background: #1c293d;
-  border: 1px solid #34445c;
-  border-radius: 16px;
-}
-
-.menu-plus[hidden] {
-  display: none !important;
-}
-
-.menu-plus button {
-  width: 100%;
-  padding: 13px;
-  text-align: left;
-  border: none;
-  border-radius: 10px;
-  background: #293950;
-  color: white;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.menu-plus button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* SIMU NDOGO */
-
-@media (max-width: 480px) {
-  #main-screen {
-    padding: 9px;
-    gap: 11px;
-  }
-
-  .topbar {
-    padding: 10px;
-  }
-
-  .title-wrap h1 {
-    font-size: 16px;
-  }
-
-  #chat-box {
-    max-height: 65vh;
-    padding: 13px 5px;
-  }
-
-  .ujumbe-user,
-  .ujumbe-ai {
-    max-width: 92%;
-  }
-
-  .input-area {
-    padding: 9px;
-    gap: 7px;
-  }
-
-  .input-area #btn-plus,
-  .input-area #btn-mic {
-    width: 36px;
-    height: 36px;
-    font-size: 21px;
-  }
-
-  .input-area #swali {
-    font-size: 14px;
-  }
-
-  .input-area .btn-tuma {
-    width: 44px;
-    min-width: 44px;
-    height: 44px;
-    min-height: 44px;
-  }
-}
-/* Animation ya mshale wakati AI inachakata */
-.mshale-inazunguka {
-  display: inline-block;
-  animation: mshalePulse 0.7s ease-in-out infinite alternate;
-}
-
-@keyframes mshalePulse {
-  from {
-    transform: translateY(0);
-    opacity: 0.65;
-  }
-
-  to {
-    transform: translateY(-5px);
-    opacity: 1;
-  }
-}
-
-/* UKURASA WA MWANZO WA TRUST AI */
-
-#splash-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  padding: 20px;
-  text-align: center;
-  background:
-    radial-gradient(circle at 50% 35%, #173b70 0%, transparent 48%),
-    #080f1e;
-}
-
-.splash-content {
-  width: 100%;
-  max-width: 400px;
-}
-
-.splash-logo h1 {
-  margin: 0;
-  font-size: 43px;
-  font-weight: 900;
-  letter-spacing: 5px;
-  color: white;
-  text-shadow: 0 0 25px rgba(37,99,235,.7);
-  animation: logoGlow 2s ease-in-out infinite alternate;
-}
-
-.splash-logo h1 span {
-  color: #60a5fa;
-}
-
-.splash-tagline {
-  color: #cbd5e1;
-  font-size: 15px;
-  margin-top: 12px;
-}
-
-.splash-loader {
-  width: 48px;
-  height: 48px;
-  margin: 55px auto 18px;
-  border: 4px solid rgba(96,165,250,.2);
-  border-top-color: #60a5fa;
-  border-radius: 50%;
-  animation: splashSpin 1s linear infinite;
-}
-
-.splash-loading {
-  color: #94a3b8;
-  font-size: 13px;
-  letter-spacing: 1px;
-}
-
-.splash-footer {
-  position: absolute;
-  bottom: 28px;
-  left: 0;
-  width: 100%;
-  color: #64748b;
-  font-size: 11px;
-}
-
-@keyframes splashSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes logoGlow {
-  from {
-    text-shadow: 0 0 10px rgba(37,99,235,.3);
-  }
-  to {
-    text-shadow: 0 0 30px rgba(37,99,235,.9);
-  }
-}
-
-/* =========================
-   TRUST AI LANDING PAGE
-========================= */
-
-.landing-header {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.landing-menu {
-  background: #172c50;
-  color: white;
-  border: 1px solid #31517d;
-  border-radius: 12px;
-  padding: 9px 14px;
-  font-size: 22px;
-}
-
-.landing-country {
-  background: #172c50;
-  color: white;
-  border: 1px solid #31517d;
-  border-radius: 20px;
-  padding: 9px 14px;
-}
-
-.landing-brand {
-  text-align: center;
-  margin-top: 25px;
-}
-
-.landing-crown {
-  color: #d9b45b;
-  font-size: 48px;
-  text-shadow: 0 0 20px rgba(217,180,91,.4);
-}
-
-.landing-brand h1 {
-  font-size: 42px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  margin: 5px 0;
-}
-
-.landing-brand h1 span {
-  color: #60a5fa;
-}
-
-.landing-brand p {
-  color: #9fb5d5;
-  font-size: 14px;
-}
-
-.landing-hero {
-  width: 100%;
-  text-align: center;
-  margin: 25px 0;
-}
-
-.landing-robot {
-  font-size: 105px;
-  margin-bottom: 15px;
-  filter: drop-shadow(0 0 20px rgba(59,130,246,.4));
-}
-
-.landing-welcome {
-  background: #172c50;
-  border: 1px solid #31517d;
-  border-radius: 18px;
-  padding: 17px;
-  font-size: 19px;
-  color: white;
-}
-
-.landing-welcome strong {
-  display: block;
-  color: #60a5fa;
-  font-size: 24px;
-  margin-top: 5px;
-}
-
-.landing-features {
-  width: 100%;
-  max-width: 310px;
-  margin: 10px auto 25px;
-}
-
-.landing-features p {
-  color: #dbeafe;
-  font-size: 16px;
-  margin: 13px 0;
-}
-
-.landing-features p::first-letter {
-  color: #60a5fa;
-}
-
-.landing-buttons {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
+  align-items: stretch;
   gap: 14px;
 }
 
-.landing-buttons button {
-  width: 100%;
-  padding: 16px;
-  border: none;
-  border-radius: 14px;
-  background: linear-gradient(120deg, #2563eb, #3b82f6);
-  color: white;
-  font-size: 18px;
-  font-weight: bold;
-  cursor: pointer;
+#chat-box .ujumbe-user {
+  align-self: flex-end !important;
+  display: block;
+  width: fit-content;
+  max-width: 82%;
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border-radius: 16px 16px 4px 16px;
+  padding: 12px 15px;
+  text-align: left;
 }
 
-.landing-buttons button:last-child {
-  background: #172c50;
-  border: 1px solid #3b82f6;
+#chat-box .ujumbe-ai {
+  align-self: flex-start !important;
+  display: block;
+  width: fit-content;
+  max-width: 82%;
+  background: #263449 !important;
+  color: #f8fafc !important;
+  border: 1px solid #475569;
+  border-radius: 16px 16px 16px 4px;
+  padding: 12px 15px;
+  text-align: left;
 }
 
-.landing-buttons button span {
-  float: right;
+#chat-box .ujumbe-user *,
+#chat-box .ujumbe-ai * {
+  overflow-wrap: anywhere;
+}
+/* TRUST AI THINKING ANIMATION */
+
+.thinking-indicator {
+  display: flex !important;
+  align-items: center;
+  gap: 9px;
+  color: #93c5fd !important;
+  font-size: 13px !important;
 }
 
-.landing-footer {
-  text-align: center;
-  color: #8fa6c8;
-  font-size: 12px;
-  margin-top: 30px;
-  line-height: 1.7;
+.thinking-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
 }
 
-.landing-footer p {
-  font-size: 25px;
-  margin: 5px;
+.thinking-dots i {
+  width: 6px;
+  height: 6px;
+  background: #60a5fa;
+  border-radius: 50%;
+  animation: trustThinking 1.2s infinite ease-in-out;
 }
 
-.landing-footer strong {
-  color: #60a5fa;
+.thinking-dots i:nth-child(2) {
+  animation-delay: .2s;
 }
 
-@media (max-width: 480px) {
-  #landing-screen {
-    padding: 20px 18px;
+.thinking-dots i:nth-child(3) {
+  animation-delay: .4s;
+}
+
+@keyframes trustThinking {
+  0%, 60%, 100% {
+    opacity: .3;
+    transform: translateY(0);
   }
-
-  .landing-robot {
-    font-size: 90px;
+  30% {
+    opacity: 1;
+    transform: translateY(-5px);
   }
-
-  .landing-brand h1 {
-    font-size: 36px;
   }
-}
